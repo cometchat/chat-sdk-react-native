@@ -2147,6 +2147,7 @@ export namespace CometChat {
             * @param {Call} call
             * @returns {Promise<Call>}
             * @memberof CometChat
+            * @deprecated Calling is moving out of the Chat SDK. Start a call with `CometChatCalls.initiateCall(receiver, options)` from calls-sdk-react-native 5.1+. Received call messages and their getters are not deprecated.
         */
         export function initiateCall(call: Call | any, timeout?: number): Promise<Call>;
         
@@ -2155,6 +2156,7 @@ export namespace CometChat {
             * @param {string} sessionid
             * @returns {Promise<Call>}
             * @memberof CometChat
+            * @deprecated Calling is moving out of the Chat SDK. Answer from the native call UI, which the push-notifications-voip-react-native 2.0 calls module reports; take the answer with `CometChatVoipNotifications.onCallAccepted()` and join by mounting `CometChatCalls.Component`.
         */
         export function acceptCall(sessionid: string): Promise<Call>;
         
@@ -2164,6 +2166,7 @@ export namespace CometChat {
             * @param {string} status
             * @returns {Promise<Call>}
             * @memberof CometChat
+            * @deprecated Calling is moving out of the Chat SDK. Decline an incoming call with `CometChatVoipNotifications.declineCall(sessionId)`, or close a call that never connected with `CometChatCalls.endCall(sessionId, 'rejected' | 'busy' | 'cancelled')` from calls-sdk-react-native 5.1+: 'rejected' or 'busy' when the receiver declines, 'cancelled' when the caller withdraws an outgoing call.
         */
         export function rejectCall(sessionId: string, status: any): Promise<Call>;
         
@@ -2173,6 +2176,7 @@ export namespace CometChat {
             * @param {boolean} isInternal - Optional
             * @returns {Promise<Call>}
             * @memberof CometChat
+            * @deprecated Calling is moving out of the Chat SDK. Leave a call you have joined with `CometChatCalls.leaveSession()` from calls-sdk-react-native 5.1+. `CometChatCalls.endCall(sessionId, status)` is for closing a call that never connected (status 'rejected' | 'busy' | 'cancelled' | 'unanswered'), not for ending a live one.
         */
         export function endCall(sessionid: string, isInternal?: boolean): Promise<Call>;
         
@@ -2180,6 +2184,7 @@ export namespace CometChat {
             * Function to get the active call.
             * @returns {Call}
             * @memberof CometChat
+            * @deprecated Calling is moving out of the Chat SDK. Use `CometChatCalls.getActiveSession()` from calls-sdk-react-native 5.1+. While your app still uses the deprecated calling APIs, this still returns the call the Chat SDK is tracking, which `initiateCall()`, `acceptCall()` and `endCall()` read.
         */
         export function getActiveCall(): Call;
 
@@ -2187,14 +2192,9 @@ export namespace CometChat {
             * Function to clear any active call.
             * @returns {void}
             * @memberof CometChat
+            * @deprecated Calling is moving out of the Chat SDK. The Calls SDK owns session state - see `CometChatCalls.getActiveSession()` from calls-sdk-react-native 5.1+. While your app still uses the deprecated calling APIs, keep your existing `clearActiveCall()` calls: the Chat SDK still tracks the active call, and `initiateCall()` rejects with CALL_ALREADY_INITIATED until it is cleared.
         */
         export function clearActiveCall(): void
-        /**
-         * Function to start a call.
-         * @param {CallSettings} callSettings
-         * @memberof CometChat
-        */
-        export function startCall(callSettings: CallSettings): void;
 
         /**
             * Function to fetch participant count of an ongoing call.
@@ -2202,6 +2202,7 @@ export namespace CometChat {
             * @param {string} type
             * @returns {Promise<number>}
             * @memberof CometChat
+            * @deprecated Calling is moving out of the Chat SDK. calls-sdk-react-native 5.1+ has no count by session ID: `CometChatCalls.getParticipants()` (or the `onParticipantListChanged` event) lists the remote participants of the session you are in only, without the local user.
         */
         export function getCallParticipantCount(sessionId: string, type: string): Promise<number>;
         
@@ -2245,6 +2246,7 @@ export namespace CometChat {
             * @param {string} name
             * @param {CallListener} callListener
             * @memberof CometChat
+            * @deprecated Calling is moving out of the Chat SDK. Subscribe with `CometChatVoipNotifications.onCallRinging / onCallAccepted / onCallEnded / onRingEnded` from push-notifications-voip-react-native 2.0.
         */
         export function addCallListener(name: string, callListener: CallListener): void;
         
@@ -2252,6 +2254,7 @@ export namespace CometChat {
             * Function to remove a Call Listener.
             * @param {string} name
             * @memberof CometChat
+            * @deprecated Calling is moving out of the Chat SDK. Each `CometChatVoipNotifications.on*` subscription returns its own unsubscribe function; call that instead.
         */
         export function removeCallListener(name: string): void;
 
@@ -4648,6 +4651,7 @@ export class MessageListener {
         constructor(...args: any[]);
 }
 
+/** @deprecated Calling is moving out of the Chat SDK. Subscribe with `CometChatVoipNotifications.onCallRinging / onCallAccepted / onCallEnded / onRingEnded` from push-notifications-voip-react-native 2.0. */
 export class CallListener {
         /**
             * This event is triggered when an incoming call is received.
@@ -4721,6 +4725,7 @@ export class GroupListener {
         onGroupMemberAddedToGroup: Function;
         constructor(...args: any[]);
 }
+/** @deprecated Calling is moving out of the Chat SDK. With calls-sdk-react-native 5.1+, subscribe to in-call events with `CometChatCalls.addEventListener(eventType, listener)`, which returns its own unsubscribe function. */
 export class OngoingCallListener {
         /**
             * @internal
@@ -4895,6 +4900,7 @@ export class Call extends BaseMessage implements Message {
             * @param type
             * @param receiverType
             * @param category
+            * @deprecated Calling is moving out of the Chat SDK. Call messages are created by the backend; building one on the client belongs to the old Chat SDK calling flow. Start a call with `CometChatCalls.initiateCall(receiver, options)` from calls-sdk-react-native 5.1+. The getters on a received Call are NOT deprecated.
          */
         constructor(receiverId: any, type: any, receiverType: any, category?: any);
         /**
@@ -4905,6 +4911,7 @@ export class Call extends BaseMessage implements Message {
         /**
             * @param {User} user
             * Set details of the call initiator.
+            * @deprecated Call messages are created by the backend; building or changing one on the client belongs to the old Chat SDK calling flow, which is moving to the Calls SDK. The getters are not deprecated.
          */
         setCallInitiator(user: User): void;
         /**
@@ -4915,6 +4922,7 @@ export class Call extends BaseMessage implements Message {
         /**
             * @param {User | Group} receiver
             * Set details of the call receiver.
+            * @deprecated Call messages are created by the backend; building or changing one on the client belongs to the old Chat SDK calling flow, which is moving to the Calls SDK. The getters are not deprecated.
          */
         setCallReceiver(receiver: User | Group): void;
         /** @internal */
@@ -4929,6 +4937,7 @@ export class Call extends BaseMessage implements Message {
         /**
             * @param {string} sessionId
             * Set unique session id of the call message.
+            * @deprecated Call messages are created by the backend; building or changing one on the client belongs to the old Chat SDK calling flow, which is moving to the Calls SDK. The getters are not deprecated.
          */
         setSessionId(sessionId: string): void;
         /**
@@ -4954,6 +4963,7 @@ export class Call extends BaseMessage implements Message {
         /**
             * @param {string} action
             * Set action of call.
+            * @deprecated Call messages are created by the backend; building or changing one on the client belongs to the old Chat SDK calling flow, which is moving to the Calls SDK. The getters are not deprecated.
          */
         setAction(action: string): void;
         /**
@@ -4964,6 +4974,7 @@ export class Call extends BaseMessage implements Message {
         /**
             * @param {number} initiatedAt
             * Set call initiated timestamp.
+            * @deprecated Call messages are created by the backend; building or changing one on the client belongs to the old Chat SDK calling flow, which is moving to the Calls SDK. The getters are not deprecated.
          */
         setInitiatedAt(initiatedAt: number): void;
         /**
@@ -4974,6 +4985,7 @@ export class Call extends BaseMessage implements Message {
         /**
             * @param {number} joinedAt
             * Set call join timestamp.
+            * @deprecated Call messages are created by the backend; building or changing one on the client belongs to the old Chat SDK calling flow, which is moving to the Calls SDK. The getters are not deprecated.
          */
         setJoinedAt(joinedAt: number): void;
         /**
@@ -4984,6 +4996,7 @@ export class Call extends BaseMessage implements Message {
         /**
             * @param {any} rawData
             * Set raw JSON data of the call message.
+            * @deprecated Call messages are created by the backend; building or changing one on the client belongs to the old Chat SDK calling flow, which is moving to the Calls SDK. The getters are not deprecated.
          */
         setRawData(rawData: any): void;
         /**
@@ -4997,6 +5010,7 @@ export class Call extends BaseMessage implements Message {
         static callFromJSON(rawMessage: any): Call | Message;
 }
 
+/** @deprecated Calling is moving out of the Chat SDK. `CallController` is the Chat SDK's internal call state; use `CometChatCalls` from calls-sdk-react-native 5.1+, e.g. `CometChatCalls.getActiveSession()` instead of `getActiveCall()`. */
 export class CallController {
         static getInstance(): CallController;
         /**
@@ -7076,6 +7090,7 @@ export class Attachment {
         setMetadata(metadata: { width?: number; height?: number; duration?: number; [key: string]: any }): void;
 }
 
+/** @deprecated Calling is moving out of the Chat SDK. With calls-sdk-react-native 5.1+, configure the call with a plain `sessionSettings` object passed to `<CometChatCalls.Component sessionSettings={...} />`. */
 export class CallSettings {
         static POSITION_TOP_LEFT: string;
         static POSITION_TOP_RIGHT: string;
@@ -7111,6 +7126,7 @@ export class CallSettings {
         isVideoTileClickEnabled(): boolean;
         isVideoTileDragEnabled(): boolean;
 }
+/** @deprecated Calling is moving out of the Chat SDK. With calls-sdk-react-native 5.1+, configure the call with a plain `sessionSettings` object passed to `<CometChatCalls.Component sessionSettings={...} />`. */
 export class CallSettingsBuilder {
         /** @private */ sessionID: string;
         /** @private */ defaultLayout: boolean;
@@ -7356,6 +7372,7 @@ export class CallSettingsBuilder {
         build(): CallSettings;
 }
 
+/** @deprecated Calling is moving out of the Chat SDK. With calls-sdk-react-native 5.1+, set the video layout with `layout` in the plain `sessionSettings` object passed to `<CometChatCalls.Component sessionSettings={...} />`. */
 export class MainVideoContainerSetting{
     /** @private */  videoFit: string;
     /** @private */  zoomButton: Object;
@@ -7422,6 +7439,7 @@ type MyState = {
     * ```tsx
     * <CometChat.CallingComponent callsettings = {...}> </CometChat.CallingComponent>
     * ```
+    * @deprecated Calling is moving out of the Chat SDK. Mount `<CometChatCalls.Component sessionId={...} sessionSettings={...} />` (or with `callToken` instead of `sessionId`) from calls-sdk-react-native 5.1+.
  */
 export class CallingComponent extends React.Component<{
         callsettings: CallSettings;
@@ -8059,6 +8077,7 @@ export class RTCUser {
     getResource(): string;
 }
 
+/** @deprecated Calling is moving out of the Chat SDK. Use the audio-mode APIs of `CometChatCalls` in calls-sdk-react-native 5.1+. */
 export class AudioMode {
     constructor(mode: string, isSelected: boolean);
 
